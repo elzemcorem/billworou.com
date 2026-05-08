@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Billworou — Notes from the terminal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --surface: #111111;
+      --border: #1e1e1e;
+      --text: #e8e8e8;
+      --muted: #666;
+      --accent: #4ade80;
+      --link: #a78bfa;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--link); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    header {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 64px 24px 48px;
+      border-bottom: 1px solid var(--border);
+    }
+    .site-name {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.1rem;
+      color: var(--accent);
+      letter-spacing: -0.5px;
+    }
+    .site-name span { color: var(--muted); }
+    nav {
+      margin-top: 16px;
+      display: flex;
+      gap: 24px;
+    }
+    nav a {
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 500;
+    }
+    nav a:hover { color: var(--text); text-decoration: none; }
+
+    .hero {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 72px 24px 48px;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 600;
+      letter-spacing: -1.5px;
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+    .hero h1 em {
+      font-style: normal;
+      color: var(--accent);
+    }
+    .hero p {
+      font-size: 1.05rem;
+      color: #999;
+      max-width: 520px;
+    }
+
+    .posts {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 24px 80px;
+    }
+    .posts-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 32px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .posts-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .post-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--border);
+      gap: 24px;
+    }
+    .post-item:first-of-type { border-top: 1px solid var(--border); }
+    .post-title {
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--text);
+      transition: color 0.15s;
+    }
+    .post-item:hover .post-title { color: var(--accent); }
+    .post-meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .post-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1px 7px;
+      margin-right: 8px;
+    }
+
+    .about-strip {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 24px 80px;
+    }
+    .about-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 32px;
+      display: flex;
+      gap: 24px;
+      align-items: flex-start;
+    }
+    .avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #4ade80, #a78bfa);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.2rem;
+      color: #0a0a0a;
+      font-weight: 600;
+    }
+    .about-text h2 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .about-text p {
+      font-size: 0.9rem;
+      color: #888;
+      line-height: 1.6;
+    }
+    .about-links {
+      margin-top: 14px;
+      display: flex;
+      gap: 16px;
+    }
+    .about-links a {
+      font-size: 0.8rem;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--muted);
+    }
+    .about-links a:hover { color: var(--accent); text-decoration: none; }
+
+    footer {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    footer p {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+    .status-dot {
+      display: inline-block;
+      width: 6px; height: 6px;
+      background: var(--accent);
+      border-radius: 50%;
+      margin-right: 6px;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    @media (max-width: 600px) {
+      .post-item { flex-direction: column; gap: 6px; }
+      .about-box { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="site-name">billworou<span>.com</span></div>
+  <nav>
+    <a href="#">Writing</a>
+    <a href="#">Projects</a>
+    <a href="#">About</a>
+    <a href="https://github.com/elzemcorem" target="_blank">GitHub</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Notes from<br />the <em>terminal.</em></h1>
+  <p>Writing about software, systems, and the ideas that keep me up at night. No fluff, just signal.</p>
+</section>
+
+<section class="posts">
+  <div class="posts-label">Recent writing</div>
+
+  <a href="#" style="display:block; text-decoration:none;">
+    <div class="post-item">
+      <div>
+        <span class="post-tag">essay</span>
+        <span class="post-title">Why I think LLMs are the new compilers</span>
+      </div>
+      <div class="post-meta">May 2026</div>
+    </div>
+  </a>
+
+  <a href="#" style="display:block; text-decoration:none;">
+    <div class="post-item">
+      <div>
+        <span class="post-tag">build</span>
+        <span class="post-title">Building a real-time chat with NestJS, WebSockets, and Prisma</span>
+      </div>
+      <div class="post-meta">Apr 2026</div>
+    </div>
+  </a>
+
+  <a href="#" style="display:block; text-decoration:none;">
+    <div class="post-item">
+      <div>
+        <span class="post-tag">idea</span>
+        <span class="post-title">The e-commerce opportunity no one talks about in West Africa</span>
+      </div>
+      <div class="post-meta">Mar 2026</div>
+    </div>
+  </a>
+
+  <a href="#" style="display:block; text-decoration:none;">
+    <div class="post-item">
+      <div>
+        <span class="post-tag">til</span>
+        <span class="post-title">TypeScript satisfies operator — the most underused feature</span>
+      </div>
+      <div class="post-meta">Feb 2026</div>
+    </div>
+  </a>
+
+  <a href="#" style="display:block; text-decoration:none;">
+    <div class="post-item">
+      <div>
+        <span class="post-tag">rant</span>
+        <span class="post-title">Stop writing ORMs like it's 2015</span>
+      </div>
+      <div class="post-meta">Jan 2026</div>
+    </div>
+  </a>
+</section>
+
+<section class="about-strip">
+  <div class="about-box">
+    <div class="avatar">B</div>
+    <div class="about-text">
+      <h2>Turing Belmont</h2>
+      <p>Software engineering student. Building things with React, TypeScript, NestJS, and Prisma. Interested in AI systems, e-commerce infrastructure, and the intersection of code and ideas.</p>
+      <div class="about-links">
+        <a href="https://github.com/elzemcorem" target="_blank">github</a>
+        <a href="https://twitter.com/elzem_corem7" target="_blank">twitter</a>
+        <a href="mailto:hello@billworou.com">email</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p><span class="status-dot"></span>billworou.com — writing since 2026</p>
+  <p>Built with HTML. Deployed on Vercel.</p>
+</footer>
+
+</body>
+</html>

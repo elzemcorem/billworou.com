@@ -1,2 +1,7 @@
 # billworou.com
-Personal blog - Silicon Valley geek style. Thoughts on tech, code, and ideas.
+
+Personal blog — Silicon Valley geek style.
+
+Notes on software, systems, AI, and ideas.
+
+> Built with vanilla HTML/CSS. Deployed on Vercel.
