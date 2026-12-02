@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const sections = [...document.querySelectorAll('main section[id]')];
-  const fileNames = { introduction: 'introduction.md', projets: 'projets.ts', approche: 'approche.lua', contact: 'contact.json' };
+  const fileNames = { introduction: 'présentation.md', projets: 'projets.md', approche: 'profil.md', contact: 'contact.md' };
   const explorer = document.querySelector('#explorer');
   const menuButton = document.querySelector('.mobile-menu');
   const dialog = document.querySelector('#command-dialog');
@@ -9,7 +9,7 @@
   const results = document.querySelector('#command-results');
   const themeButton = document.querySelector('.theme-toggle');
   const isApple = /Mac|iPhone|iPad/.test(navigator.platform);
-  let currentSection = 'introduction';
+  let currentSection = null;
   let selectedIndex = 0;
   let visibleCommands = [];
   let restoreFocus = null;
@@ -22,8 +22,9 @@
     const dark = theme === 'dark';
     themeButton.setAttribute('aria-label', dark ? 'Activer le thème clair' : 'Activer le thème sombre');
     themeButton.setAttribute('aria-pressed', String(dark));
-    document.querySelector('meta[name="theme-color"]').content = dark ? '#1d2923' : '#183c32';
-    try { localStorage.setItem('billworou-theme', theme); } catch { /* Storage may be disabled. */ }
+    themeButton.textContent = dark ? 'Thème clair' : 'Thème sombre';
+    document.querySelector('meta[name="theme-color"]').content = dark ? '#202b23' : '#193d2d';
+    try { localStorage.setItem('billworou-theme', theme); } catch {}
   }
   try { setTheme(localStorage.getItem('billworou-theme') === 'dark' ? 'dark' : 'paper'); } catch { setTheme('paper'); }
   function toggleTheme() { setTheme(document.documentElement.dataset.theme === 'dark' ? 'paper' : 'dark'); }
@@ -45,7 +46,6 @@
   explorer.querySelectorAll('a').forEach(link => link.addEventListener('click', closeExplorer));
   const mobileQuery = matchMedia('(max-width: 800px)');
   function syncExplorer() {
-    // Hidden mobile navigation must also be absent from the keyboard tab order.
     explorer.inert = mobileQuery.matches && !explorer.classList.contains('is-open');
   }
   new MutationObserver(syncExplorer).observe(explorer, { attributes: true, attributeFilter: ['class'] });
@@ -53,7 +53,8 @@
   syncExplorer();
 
   function markSection(id) {
-    if (currentSection !== id) currentSection = id;
+    if (currentSection === id) return;
+    currentSection = id;
     document.querySelectorAll('[data-section]').forEach(link => {
       const active = link.dataset.section === id;
       link.classList.toggle('active', active);
@@ -71,8 +72,9 @@
     const threshold = Math.min(innerHeight * 0.35, 280);
     let active = sections[0].id;
     for (const section of sections) if (section.getBoundingClientRect().top <= threshold) active = section.id;
-    markSection(active);
     const height = document.documentElement.scrollHeight - innerHeight;
+    if (height > 0 && scrollY >= height - 2) active = sections.at(-1).id;
+    markSection(active);
     const progress = height > 0 ? Math.min(100, Math.max(0, Math.round(scrollY / height * 100))) : 0;
     document.querySelector('#scroll-position').textContent = progress === 0 ? 'Haut' : progress === 100 ? 'Fin' : `${progress}%`;
   }
@@ -89,18 +91,17 @@
     closeExplorer();
     location.hash = id;
     const heading = document.querySelector(`#${id} h1, #${id} h2`);
-    // Focus without interrupting the native anchor scroll.
     if (heading) { heading.tabIndex = -1; heading.focus({ preventScroll: true }); }
     markSection(id);
   }
   const commands = [
-    { label: 'Introduction', words: 'accueil présentation bill worou', icon: 'M↓', key: '1', action: () => navigate('introduction') },
-    { label: 'Explorer les projets', words: 'projets code filesystem calendar miss aude', icon: 'TS', key: '2', action: () => navigate('projets') },
-    { label: 'Mon approche', words: 'approche profil parcours philosophie à propos', icon: '◒', key: '3', action: () => navigate('approche') },
-    { label: 'Entrer en contact', words: 'contact email adresse hello', icon: '{}', key: '4', action: () => navigate('contact') },
-    { label: 'GitHub · elzemcorem', words: 'github dépôts repositories', icon: 'git', key: 'web', action: () => { window.open('https://github.com/elzemcorem', '_blank', 'noopener,noreferrer'); } },
-    { label: 'LinkedIn · Bill Worou', words: 'linkedin carrière formation', icon: 'in', key: 'web', action: () => { window.open('https://www.linkedin.com/in/bill-worou', '_blank', 'noopener,noreferrer'); } },
-    { label: 'Changer de thème', words: 'thème apparence sombre clair dark light', icon: '◐', key: 'UI', action: toggleTheme }
+    { label: 'Introduction', words: 'accueil présentation bill worou', key: '1', action: () => navigate('introduction') },
+    { label: 'Explorer les projets', words: 'projets code filesystem calendrier calendar', key: '2', action: () => navigate('projets') },
+    { label: 'Profil', words: 'profil parcours à propos', key: '3', action: () => navigate('approche') },
+    { label: 'Entrer en contact', words: 'contact email adresse hello', key: '4', action: () => navigate('contact') },
+    { label: 'GitHub · elzemcorem', words: 'github dépôts repositories', key: 'web', action: () => { window.open('https://github.com/elzemcorem', '_blank', 'noopener,noreferrer'); } },
+    { label: 'LinkedIn · Bill Worou', words: 'linkedin carrière formation', key: 'web', action: () => { window.open('https://www.linkedin.com/in/bill-worou', '_blank', 'noopener,noreferrer'); } },
+    { label: 'Changer de thème', words: 'thème apparence sombre clair dark light', key: 'UI', action: toggleTheme }
   ];
   function normalize(value) { return value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
   function highlightCommand(index, scroll = false) {
@@ -124,10 +125,9 @@
     visibleCommands.forEach((command, index) => {
       const button = document.createElement('button');
       button.type = 'button'; button.className = 'command-result';
-      const icon = document.createElement('span'); icon.className = 'result-icon'; icon.textContent = command.icon; icon.setAttribute('aria-hidden', 'true');
       const name = document.createElement('span'); name.textContent = command.label;
       const hint = document.createElement('kbd'); hint.textContent = command.key; hint.setAttribute('aria-hidden', 'true');
-      button.append(icon, name, hint);
+      button.append(name, hint);
       button.addEventListener('click', () => executeCommand(command));
       button.addEventListener('pointerenter', () => highlightCommand(index));
       button.addEventListener('focus', () => highlightCommand(index));
@@ -139,7 +139,13 @@
   function openCommands() {
     if (dialog.open) { dialog.close(); return; }
     restoreFocus = document.activeElement;
-    search.value = ''; renderCommands(); dialog.showModal(); search.focus();
+    search.value = '';
+    renderCommands();
+    dialog.showModal();
+    search.focus();
+    if (window.gsap && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      gsap.fromTo(dialog, { scale: 0.985 }, { scale: 1, duration: 0.14, ease: 'power2.out', overwrite: true, clearProps: 'transform' });
+    }
   }
   document.querySelectorAll('[data-command]').forEach(button => button.addEventListener('click', openCommands));
   search.addEventListener('input', renderCommands);
@@ -148,7 +154,11 @@
     const rect = dialog.getBoundingClientRect();
     if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
   });
-  dialog.addEventListener('close', () => { if (restoreFocus?.isConnected) restoreFocus.focus({ preventScroll: true }); });
+  dialog.addEventListener('close', () => {
+    if (window.gsap) gsap.killTweensOf(dialog);
+    dialog.style.removeProperty('transform');
+    if (restoreFocus?.isConnected) restoreFocus.focus({ preventScroll: true });
+  });
   dialog.addEventListener('keydown', event => {
     if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
       event.preventDefault();
@@ -172,26 +182,4 @@
     catch { feedback.textContent = 'Adresse à copier : hello@billworou.com'; }
   });
 
-  // GSAP is vendored locally; the page stays fully usable if animation fails.
-  if (window.gsap && window.ScrollTrigger) {
-    gsap.registerPlugin(ScrollTrigger);
-    gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
-      const timeline = gsap.timeline({ defaults: { ease: 'power3.out' } });
-      timeline.from('.title-line', { y: 65, opacity: 0, duration: 1.15, stagger: 0.13 })
-        .from('.hero-kicker', { y: 10, opacity: 0, duration: 0.6 }, 0.1)
-        .from('.hero-art', { y: 24, opacity: 0, rotation: 2, duration: 1.2 }, 0.15)
-        .from('.hero-thesis, .hero-description, .hero-actions', { y: 18, opacity: 0, duration: 0.75, stagger: 0.1 }, 0.45)
-        .from('.hero-bottom', { y: 10, opacity: 0, duration: 0.65 }, 0.8);
-      gsap.utils.toArray('.reveal:not(.hero .reveal)').forEach(element => {
-        gsap.from(element, { y: 28, opacity: 0, duration: 0.8, ease: 'power2.out', scrollTrigger: { trigger: element, start: 'top 94%', once: true } });
-      });
-      gsap.to('.orbit-one', { rotation: 12, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 1 } });
-      gsap.to('.orbit-two', { rotation: -12, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 1 } });
-      gsap.utils.toArray('.project-visual').forEach(visual => {
-        const art = visual.querySelector('.mini-terminal, .calendar-demo, .bottle-scene');
-        if (art) gsap.fromTo(art, { y: 9 }, { y: -9, ease: 'none', scrollTrigger: { trigger: visual, start: 'top bottom', end: 'bottom top', scrub: 1 } });
-      });
-    });
-    document.fonts?.ready.then(() => ScrollTrigger.refresh());
-  }
 })();

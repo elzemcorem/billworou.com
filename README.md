@@ -1,40 +1,50 @@
-# Bill Worou — Portfolio
+# Portfolio de Bill Worou
 
-Portfolio statique en français, avec une direction Ivy League et un espace de navigation inspiré de NvChad : explorateur, onglets, palette de commandes et barre d’état. Le thème est une création pour ce portfolio, sans affiliation à une université ni au projet NvChad.
+Site statique en français : présentation, projets, profil et contact. La navigation reprend l’explorateur, les onglets et la palette de commandes de NvChad. La typographie Bitter, Source Sans 3 et IBM Plex Mono accompagne une palette vert profond et papier clair.
 
-## Prévisualiser
-
-Depuis ce dossier :
+## Prévisualisation
 
 ```sh
 python3 -m http.server 4173
 ```
 
-Ouvrir http://localhost:4173. Aucun build ni gestionnaire de paquets nécessaire. Le fichier `vercel.json` existant reste compatible avec un hébergement statique Vercel.
+Ouvrir http://localhost:4173. Aucun build ni installation de dépendances n’est nécessaire.
 
-## Interactions
+## Fonctionnement
 
-- `⌘ K` / `Ctrl K` ou `?` : palette de commandes ; flèches et Entrée pour naviguer, Échap pour fermer.
-- `1` à `4` : présentation, projets, approche, contact.
-- Le bouton de thème, dans l’explorateur, alterne entre clair et sombre ; le choix est conservé localement.
-- Sur mobile, le menu ouvre l’explorateur. Ses liens sont retirés de la navigation clavier lorsqu’il est fermé.
-- Le défilement synchronise l’explorateur, le nom du fichier et la progression.
+- `⌘ K` / `Ctrl K` ou `?` ouvre la palette. Flèches et Entrée pour naviguer, Échap pour fermer.
+- `1` à `4` ouvre une section.
+- Le thème clair ou sombre est conservé dans le navigateur lorsque le stockage est disponible.
+- Sur mobile, le menu ouvre l’explorateur. Ses liens sont inaccessibles au clavier quand il est fermé.
+- Le défilement synchronise les fichiers actifs et la progression. Il ne déclenche aucune animation.
+- L’ouverture de la palette utilise GSAP 3.15.1 local pour une transition de 140 ms, désactivée avec `prefers-reduced-motion`.
+- Le contenu, les liens et les extraits de code restent consultables sans JavaScript. Le détail JavaScript du calendrier utilise un élément `<details>` natif.
 
-Les animations d’entrée, de défilement et de parallaxe utilisent GSAP et ScrollTrigger **3.15.1**, servis localement dans `assets/vendor`. Elles sont désactivées si `prefers-reduced-motion: reduce` est actif. Le contenu reste visible sans JavaScript. Les polices Google Fonts disposent de polices de repli système.
+## Contenu vérifiable
 
-## Contenu et sources
+La page présente deux dépôts publics et renvoie à des versions précises :
 
-- Identité Bill Worou et lien LinkedIn : https://www.linkedin.com/in/bill-worou. Le profil intégral n’étant pas accessible publiquement lors de la création, aucun employeur, diplôme, date d’études ou détail d’expérience n’a été ajouté. Le titre étudiant figurait déjà dans le site d’origine.
-- Alias Turing Belmont, intérêts infographie et programmation de jeux : profil public https://github.com/elzemcorem.
-- Projet filesystem : https://github.com/elzemcorem/filesystem, description publique et README (écriture, lecture, liste et suppression sur disque virtuel).
-- Projet Calendar UI : https://github.com/elzemcorem/calendar-ui, dépôt public HTML. La présentation décrit une exploration d’interface, sans fonctionnalités supplémentaires revendiquées.
-- Projet Miss Aude : https://github.com/elzemcorem/miss-aude-skincare, description publique du dépôt.
-- Adresse `hello@billworou.com` reprise du site d’origine ; la réception des messages n’a pas été vérifiée.
+- `filesystem` : https://github.com/elzemcorem/filesystem/tree/108a9dd72e93f77c14b874c1bd44e58c2123e96d. L’interface C affichée provient de `include/func.h` ; seuls les retours à la ligne sont adaptés.
+- `calendar-ui` : https://github.com/elzemcorem/calendar-ui/tree/5a09351246b1f55f49d5d6760d9fa329e01d6dca. Le code affiché provient de `script.js`. La page précise qu’il s’agit d’un prototype d’interface, sans connexion à un service de calendrier.
 
-Les représentations des projets sont des illustrations CSS originales, identifiées comme telles, et ne constituent pas des captures des produits. La sélection ne révèle aucun dépôt privé.
+Miss Aude a été retiré de la sélection car son dépôt public était vide lors de la vérification. Il n’y a pas de maquette fictive, de faux avis ou de statistiques commerciales.
 
-Modifier les textes dans `index.html`, les styles dans `styles.css`, les interactions dans `app.js`. Aucun déploiement ou push n’est nécessaire pour prévisualiser les changements locaux.
+Identité, alias et centres d’intérêt : https://github.com/elzemcorem. Lien de parcours : https://www.linkedin.com/in/bill-worou. Aucun employeur, diplôme ou détail de formation non vérifié n’a été ajouté. Le titre étudiant et l’adresse `hello@billworou.com` proviennent du site d’origine ; la réception des messages n’est pas vérifiée.
 
-## Bibliothèques
+## Métadonnées et sécurité
 
-GSAP et ScrollTrigger : https://gsap.com — licence https://gsap.com/standard-license (notices d’origine conservées dans les fichiers). Les fichiers ont été récupérés depuis le dépôt officiel https://github.com/greensock/GSAP.
+- Titre, description, Open Graph, Twitter Card et données structurées `Person`.
+- `assets/social.png` : image de partage typographique 1200 × 630 ; source vectorielle dans `assets/social.svg`.
+- Favicon BW personnalisé.
+- En-têtes dans `vercel.json` : CSP, protection contre l’intégration en iframe, `nosniff`, politique de référent et restrictions caméra/microphone/géolocalisation.
+- Le JSON-LD inline est autorisé par son empreinte SHA-256. **Toute modification de ce bloc nécessite de recalculer son empreinte dans la CSP.**
+- Polices depuis Google Fonts, scripts locaux, aucune télémétrie et aucun service de données côté client.
+- Les chemins inconnus renvoient une vraie erreur 404 ; pas de réécriture universelle vers l’accueil.
+
+L’image Open Graph utilise l’adresse de production enregistrée dans le dépôt, `https://billworou-com.vercel.app`. Après ajout d’un domaine personnalisé vérifié, mettre à jour les adresses Open Graph et Twitter dans `index.html`.
+
+## Publication
+
+Le projet Vercel existant est `billworou-com`. Son intégration GitHub publie la branche `main` du dépôt `elzemcorem/billworou.com`. Vérifier le statut Vercel du commit avant d’annoncer un déploiement réussi.
+
+GSAP : https://gsap.com/standard-license. Notice d’origine conservée dans `assets/vendor/gsap.min.js`.

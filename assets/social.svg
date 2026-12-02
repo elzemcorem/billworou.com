@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#fafbf7"/>
+  <path d="M0 0h24v630H0Z" fill="#193d2d"/>
+  <text x="100" y="200" fill="#193d2d" font-family="Georgia,serif" font-weight="bold" font-size="78">Bill Worou</text>
+  <text x="103" y="280" fill="#303e32" font-family="Arial,sans-serif" font-size="34">Développement web et systèmes</text>
+  <path d="M103 340h990" stroke="#cdd5c4"/>
+  <text x="103" y="403" fill="#596650" font-family="monospace" font-size="24">filesystem · C</text>
+  <text x="103" y="448" fill="#596650" font-family="monospace" font-size="24">calendar-ui · JavaScript</text>
+  <text x="103" y="555" fill="#193d2d" font-family="monospace" font-size="24">github.com/elzemcorem</text>
+</svg>
