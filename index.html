@@ -1,15 +1,15 @@
 <!doctype html>
-<html lang="fr" data-theme="paper">
+<html lang="fr" data-theme="catppuccin">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#193d2d">
-  <meta name="description" content="Portfolio de Bill Worou, étudiant et développeur. Un système de fichiers en C, un prototype de calendrier en JavaScript et les liens vers mon code.">
+  <meta name="theme-color" content="#1E1D2D">
+  <meta name="description" content="Bill Worou, développeur et étudiant à l’ISEN. Expérience chez BENIN PETRO SA, projets web et programmation en C.">
   <title>Bill Worou | Développement web et systèmes</title>
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:title" content="Bill Worou | Développement web et systèmes">
-  <meta property="og:description" content="Système de fichiers en C, prototype de calendrier en JavaScript. Projets et code de Bill Worou.">
+  <meta property="og:description" content="Expérience professionnelle, formation et projets de développement de Bill Worou.">
   <meta property="og:image" content="https://billworou-com.vercel.app/assets/social.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -22,52 +22,41 @@
   <link rel="icon" href="assets/monogram.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="themes.js"></script>
+  <link rel="stylesheet" href="themes.css">
   <link rel="stylesheet" href="styles.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Bill Worou","alternateName":["elzemcorem","Turing Belmont"],"sameAs":["https://github.com/elzemcorem","https://www.linkedin.com/in/bill-worou"],"knowsAbout":["Développement web","Programmation en C","Infographie","Programmation de jeux"]}</script>
   <script defer src="assets/vendor/gsap.min.js"></script>
   <script defer src="app.js"></script>
+
 </head>
 <body>
   <a class="skip-link" href="#contenu">Aller au contenu</a>
   <header class="window-bar">
-    <a class="window-brand" href="#introduction">Bill Worou<span class="window-separator" aria-hidden="true">/</span><span class="window-subtitle">portfolio</span></a>
-    <button class="command-trigger" type="button" data-command>Rechercher <kbd>⌘ K</kbd></button>
+    <a class="window-brand" href="#experience">billworou<span class="path-separator" aria-hidden="true">/</span><span>portfolio</span></a>
+    <div class="window-actions"><button type="button" class="header-theme" data-themes><kbd>th</kbd><span data-theme-label>Catppuccin</span></button><button type="button" class="command-trigger" data-command>Rechercher <kbd>⌘ K</kbd></button></div>
   </header>
-
   <aside class="explorer" id="explorer" aria-label="Navigation du portfolio">
-    <div class="explorer-heading">Explorateur</div>
+    <div class="explorer-heading"><span>Explorateur</span><button type="button" id="close-explorer" aria-label="Fermer l’explorateur">×</button></div>
     <p class="workspace-name"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h7l2 2h9v11H3Z"/><path d="M3 7V4h7l2 3"/></svg>bill-worou</p>
-    <nav class="file-tree" aria-label="Sections">
-      <a class="file-link active" href="#introduction" data-section="introduction" aria-current="location"><span class="file-symbol" aria-hidden="true">md</span>présentation.md<kbd>1</kbd></a>
+    <nav class="file-tree" aria-label="Documents">
+      <a class="file-link active" href="#experience" data-section="experience" aria-current="location"><span class="file-symbol" aria-hidden="true">md</span>expérience.md<kbd>1</kbd></a>
       <a class="file-link" href="#projets" data-section="projets"><span class="file-symbol" aria-hidden="true">md</span>projets.md<kbd>2</kbd></a>
-      <a class="file-link" href="#approche" data-section="approche"><span class="file-symbol" aria-hidden="true">md</span>profil.md<kbd>3</kbd></a>
+      <a class="file-link" href="#parcours" data-section="parcours"><span class="file-symbol" aria-hidden="true">md</span>parcours.md<kbd>3</kbd></a>
       <a class="file-link" href="#contact" data-section="contact"><span class="file-symbol" aria-hidden="true">md</span>contact.md<kbd>4</kbd></a>
     </nav>
-    <div class="explorer-links">
-      <a href="https://github.com/elzemcorem" target="_blank" rel="noopener noreferrer">GitHub <span>elzemcorem</span></a>
-      <a href="https://www.linkedin.com/in/bill-worou" target="_blank" rel="noopener noreferrer">LinkedIn <span>bill-worou</span></a>
-    </div>
-    <div class="explorer-bottom"><button class="theme-toggle" type="button" aria-pressed="false" aria-label="Activer le thème sombre">Thème sombre</button><button type="button" data-command>Raccourcis</button></div>
+    <div class="explorer-links"><a href="https://github.com/elzemcorem" target="_blank" rel="noopener noreferrer">GitHub <span>elzemcorem</span></a><a href="https://www.linkedin.com/in/bill-worou" target="_blank" rel="noopener noreferrer">LinkedIn <span>bill-worou</span></a></div>
+    <div class="explorer-bottom"><button type="button" data-themes><span>Changer de thème</span><kbd>th</kbd></button><button type="button" data-command><span>Commandes</span><kbd>:</kbd></button></div>
   </aside>
-
   <div class="editor">
-    <div class="tab-bar">
-      <button class="mobile-menu" type="button" aria-controls="explorer" aria-expanded="false" aria-label="Ouvrir l’explorateur"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
-      <a href="#introduction" class="editor-tab active" data-tab="introduction">présentation.md</a>
-      <a href="#projets" class="editor-tab" data-tab="projets">projets.md</a>
-      <a href="#approche" class="editor-tab" data-tab="approche">profil.md</a>
-      <a href="#contact" class="editor-tab" data-tab="contact">contact.md</a>
-    </div>
-    <div class="breadcrumb"><span>portfolio</span><span aria-hidden="true">/</span><span id="current-file">présentation.md</span></div>
+    <div class="tab-bar"><button class="mobile-menu" type="button" aria-controls="explorer" aria-expanded="false" aria-label="Ouvrir l’explorateur"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><nav class="editor-tabs" aria-label="Onglets"><a class="editor-tab active" href="#experience" data-tab="experience">expérience.md</a><a class="editor-tab" href="#projets" data-tab="projets">projets.md</a><a class="editor-tab" href="#parcours" data-tab="parcours">parcours.md</a><a class="editor-tab" href="#contact" data-tab="contact">contact.md</a><span id="tab-indicator" aria-hidden="true"></span></nav></div>
+    <div class="breadcrumb"><span>bill-worou</span><span aria-hidden="true">/</span><span id="current-file">expérience.md</span><span class="document-type">Markdown</span></div>
     <main id="contenu" tabindex="-1">
-      <section id="introduction" class="introduction" aria-labelledby="hero-title">
-        <h1 id="hero-title">Bill Worou</h1>
-        <p class="intro-role">Étudiant et développeur</p>
-        <div class="intro-body"><p>Je travaille sur des projets web et j’explore la programmation système. Ce portfolio rassemble deux dépôts : un système de fichiers en C et un prototype de calendrier en JavaScript.</p><p>Le code est public sur <a href="https://github.com/elzemcorem" target="_blank" rel="noopener noreferrer">GitHub, sous le nom elzemcorem</a>.</p></div>
-        <nav class="intro-links" aria-label="Accès rapides"><a href="#projets">Voir les projets</a><a href="https://www.linkedin.com/in/bill-worou" target="_blank" rel="noopener noreferrer">Parcours sur LinkedIn</a></nav>
+      <section id="experience" class="experience" aria-labelledby="hero-title">
+        <header class="identity"><p class="identity-role">Développeur & étudiant à l’ISEN</p><h1 id="hero-title"><span class="name-mask"><span>Bill</span></span> <span class="name-mask last-name"><span>Worou</span></span></h1><p class="identity-description">Mon parcours passe par BENIN PETRO SA à Cotonou. Je travaille aussi sur des projets web et en C, dont le code est disponible sur GitHub.</p><div class="identity-links"><a href="#projets">Consulter les projets</a><a href="https://www.linkedin.com/in/bill-worou" target="_blank" rel="noopener noreferrer">Voir mon parcours</a></div></header>
+        <div class="work-section"><h2>Expérience professionnelle</h2><article class="work-record"><div class="work-location">Cotonou, Bénin</div><div><h3>BENIN PETRO SA</h3><a href="https://www.linkedin.com/in/bill-worou" target="_blank" rel="noopener noreferrer">Consulter cette expérience sur LinkedIn</a></div></article></div>
       </section>
-
       <section id="projets" class="projects" aria-labelledby="projects-title">
         <h2 id="projects-title">Projets</h2>
         <article class="project filesystem-project" aria-labelledby="filesystem-title">
@@ -99,15 +88,14 @@ days.forEach(day =&gt; {
 });</code></pre><p class="excerpt-note">Extrait du dépôt. Retours à la ligne adaptés pour la lecture.</p></figure></details></article>
         <a class="repositories-link" href="https://github.com/elzemcorem?tab=repositories" target="_blank" rel="noopener noreferrer">Consulter les autres dépôts</a>
       </section>
-
-      <section id="approche" class="profile" aria-labelledby="profile-title"><h2 id="profile-title">Profil</h2><div class="profile-content"><p>Je m’intéresse au développement web, à l’infographie et à la programmation de jeux. Le projet <a href="#filesystem-title">filesystem</a> me permet aussi de travailler en C sur la représentation et la manipulation des fichiers.</p><p>Mon compte GitHub porte le nom <a href="https://github.com/elzemcorem" target="_blank" rel="noopener noreferrer">elzemcorem</a> et l’alias Turing Belmont. Mon parcours est disponible sur <a href="https://www.linkedin.com/in/bill-worou" target="_blank" rel="noopener noreferrer">LinkedIn</a>.</p></div></section>
-
+      <section id="parcours" class="profile" aria-labelledby="profile-title"><h2 id="profile-title">Parcours</h2><div class="education-record"><p class="record-date">Depuis 2026</p><div><h3>Institut supérieur d’électronique et du numérique</h3><p>ISEN</p><a href="https://www.linkedin.com/in/bill-worou" target="_blank" rel="noopener noreferrer">Formation sur LinkedIn</a></div></div><div class="profile-content"><p>Je m’intéresse au développement web, à l’infographie et à la programmation de jeux. Sur GitHub, j’utilise le nom <a href="https://github.com/elzemcorem" target="_blank" rel="noopener noreferrer">elzemcorem</a> et l’alias Turing Belmont.</p></div></section>
       <section id="contact" class="contact" aria-labelledby="contact-title"><h2 id="contact-title">Contact</h2><div class="contact-content"><a class="email-link" href="mailto:hello@billworou.com">hello@billworou.com</a><button type="button" id="copy-email">Copier l’adresse</button><p class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></p></div></section>
-      <footer class="site-footer"><span>© <span id="year">2026</span> Bill Worou</span><a href="#introduction">Retour en haut</a></footer>
+      <footer class="site-footer"><span>© <span id="year">2026</span> Bill Worou</span><a id="palette-source" href="https://github.com/NvChad/base46" target="_blank" rel="noopener noreferrer">Palette : NvChad/base46</a><a href="#experience">Retour en haut</a></footer>
     </main>
   </div>
-  <footer class="status-bar" aria-label="État de la navigation"><span class="mode-label">Navigation</span><span class="status-file" id="status-file">présentation.md</span><button type="button" data-command class="status-help">Rechercher <kbd>⌘ K</kbd></button><span class="status-position" id="scroll-position">Haut</span><span class="status-language">fr</span></footer>
-
-  <dialog id="command-dialog" aria-labelledby="command-title"><div class="dialog-header"><h2 id="command-title">Rechercher dans le portfolio</h2><button class="dialog-close" type="button" aria-label="Fermer la recherche"><kbd>esc</kbd></button></div><label class="command-search"><span class="sr-only">Section ou lien à rechercher</span><input id="command-input" type="search" placeholder="Projets, profil, GitHub…" autocomplete="off"></label><div class="command-results" id="command-results"></div><p class="command-empty" hidden>Aucun résultat. Essayez « projets » ou « contact ».</p><div class="dialog-footer"><span><kbd>↑</kbd> <kbd>↓</kbd> naviguer <kbd>↵</kbd> ouvrir</span><span>Échap pour fermer</span></div></dialog>
+  <div id="theme-curtain" aria-hidden="true" hidden></div>
+  <div class="status-stack"><div class="nvim-status" aria-label="État du document"><span class="mode-label" id="editor-mode">NORMAL</span><span class="status-file" id="status-file">expérience.md</span><span class="status-context">Markdown</span><button type="button" data-themes class="status-theme"><span data-theme-label>Catppuccin</span><kbd>th</kbd></button><span class="status-position" id="scroll-position">Haut</span><span class="status-language">utf-8</span></div><nav class="tmux-status" aria-label="Navigation de session"><span class="tmux-session">billworou</span><a href="#experience" data-window="experience" class="active">0:expérience<span aria-hidden="true">*</span></a><a href="#projets" data-window="projets">1:projets<span aria-hidden="true">*</span></a><a href="#parcours" data-window="parcours">2:parcours<span aria-hidden="true">*</span></a><a href="#contact" data-window="contact">3:contact<span aria-hidden="true">*</span></a><time id="session-clock" aria-label="Heure locale"></time></nav></div>
+  <dialog id="command-dialog" aria-labelledby="command-title"><div class="dialog-header"><h2 id="command-title">Commandes</h2><button class="dialog-close" type="button" aria-label="Fermer la palette"><kbd>esc</kbd></button></div><label class="command-search"><span class="prompt-prefix" aria-hidden="true">:</span><span class="sr-only">Rechercher une commande ou un thème</span><input id="command-input" type="search" placeholder="th, expérience, projets…" autocomplete="off" spellcheck="false"></label><div class="command-results" id="command-results"></div><p class="command-empty" hidden>Aucun résultat. Tapez « th » pour les thèmes.</p><div class="theme-credit" id="theme-credit" hidden><span>Palette de NvChad/base46</span><a id="theme-source" href="https://github.com/NvChad/base46" target="_blank" rel="noopener noreferrer">Voir la source</a></div><div class="dialog-footer"><span><kbd>↑</kbd> <kbd>↓</kbd> sélectionner <kbd>↵</kbd> appliquer</span><span>Échap pour annuler</span></div></dialog>
+  <p class="sr-only" id="app-announcement" aria-live="polite"></p>
 </body>
 </html>
