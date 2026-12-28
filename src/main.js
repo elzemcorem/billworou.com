@@ -22,6 +22,11 @@ addEventListener('scroll', updateStatus, { passive: true });
 addEventListener('resize', updateStatus);
 updateStatus();
 
+const clock = document.querySelector('#clock');
+function tick() { clock.textContent = new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }); }
+tick();
+setInterval(tick, 10000);
+
 document.querySelector('#open-themes').addEventListener('click', openThemes);
 
 let lastT = 0;

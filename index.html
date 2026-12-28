@@ -77,7 +77,10 @@
     <footer><span>© 2026 Bill Worou</span><a href="https://github.com/NvChad/base46" target="_blank" rel="noopener noreferrer">Palettes : NvChad/base46</a></footer>
   </main>
 
-  <div class="status"><span id="mode">NORMAL</span><span id="file">expérience.md</span><button type="button" id="open-themes" aria-label="Changer de thème" aria-haspopup="dialog"><span id="theme-label">Catppuccin</span><kbd>th</kbd></button><span id="position">Haut</span></div>
+  <div class="status">
+    <span id="mode">NORMAL</span><span class="path">~/<b id="file">expérience.md</b></span><span class="branch"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="4" cy="3" r="1.8"/><circle cx="4" cy="13" r="1.8"/><circle cx="12" cy="5" r="1.8"/><path d="M4 5v6M12 7c0 3-8 1-8 4"/></svg>main</span>
+    <button type="button" id="open-themes" aria-label="Changer de thème" aria-haspopup="dialog"><span id="theme-label">Catppuccin</span><kbd>th</kbd></button><span id="position">Haut</span><time id="clock"></time>
+  </div>
 
   <dialog id="themes" aria-labelledby="titre-themes"><h2 id="titre-themes">Thèmes nvim</h2><ul></ul><p><kbd>j</kbd> <kbd>k</kbd> prévisualiser, <kbd>↵</kbd> appliquer, <kbd>esc</kbd> annuler</p></dialog>
 </body>

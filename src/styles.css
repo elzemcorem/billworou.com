@@ -31,13 +31,23 @@ code { font-family: var(--mono); font-size: .84em; }
 .tabs { top: 0; overflow-x: auto; background: var(--deep); border-bottom: 1px solid var(--line); }
 .tabs a { display: flex; align-items: center; padding: 0 clamp(8px, 2vw, 24px); border-right: 1px solid var(--line); color: var(--muted); text-decoration: none; white-space: nowrap; outline-offset: -3px; }
 .tabs a[aria-current] { background: var(--bg); color: var(--fg); box-shadow: inset 0 -2px var(--accent); }
-.status { bottom: 0; align-items: stretch; background: var(--status); border-top: 1px solid var(--line); }
-.status > * { display: flex; align-items: center; padding: 0 16px; }
-#mode { background: var(--accent); color: var(--bg); font-weight: 600; }
-#open-themes { margin-left: auto; gap: 10px; outline-offset: -3px; }
-#open-themes:hover { background: var(--raised); }
-#open-themes kbd { color: var(--accent); border-color: var(--accent); }
-#position { min-width: 62px; justify-content: center; background: var(--raised); font-variant-numeric: tabular-nums; }
+/* Segments façon Powerlevel10k : chaque flèche recouvre le segment voisin. */
+.status { --arrow: 14px; bottom: 0; background: var(--status); }
+.status > * { display: flex; align-items: center; gap: 8px; margin-left: calc(var(--arrow) * -1); padding: 0 calc(var(--arrow) + 12px); color: var(--on, var(--bg)); white-space: nowrap; clip-path: polygon(var(--arrow) 0, 100% 0, 100% 100%, var(--arrow) 100%, 0 50%); }
+#mode, .path, .branch { position: relative; clip-path: polygon(0 0, calc(100% - var(--arrow)) 0, 100% 50%, calc(100% - var(--arrow)) 100%, 0 100%); }
+#mode { z-index: 3; margin-left: 0; padding-left: 16px; background: var(--accent); font-weight: 600; }
+.path { z-index: 2; gap: 0; background: var(--hover); color: var(--fg); }
+.path b { font-weight: 600; }
+.branch { z-index: 1; background: var(--green); }
+.branch svg { width: 14px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+#open-themes { margin-left: auto; background: var(--secondary); }
+#open-themes:hover { text-decoration: underline; text-underline-offset: 4px; }
+#open-themes:focus-visible { outline: 0; text-decoration: underline 2px; text-underline-offset: 4px; }
+#open-themes:focus-visible kbd { background: var(--bg); color: var(--fg); }
+#open-themes kbd { border-color: currentColor; }
+#position { min-width: 84px; justify-content: center; background: var(--yellow); font-variant-numeric: tabular-nums; }
+#clock { padding-right: 16px; background: var(--fg); font-variant-numeric: tabular-nums; }
+[data-theme="catppuccin-latte"] :is(.branch, #position) { --on: #11111b; }
 
 main { max-width: 1180px; margin: 0 auto; padding: 0 var(--gutter); }
 section { padding: 52px 0; border-bottom: 1px solid var(--line); }
@@ -82,6 +92,8 @@ dialog p { margin: 0; padding: 14px 20px; border-top: 1px solid var(--line); fon
 @media (max-width: 640px) {
   section { padding: 34px 0; }
   .record, .project { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-  .status > * { padding: 0 11px; }
+  .branch, #clock, #theme-label { display: none; }
+  #position { padding-right: 14px; min-width: 74px; }
 }
 @media (hover: none) { dialog p { display: none; } }
+@media (max-width: 380px) { #mode { display: none; } .path { margin-left: 0; } }
